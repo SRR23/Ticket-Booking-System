@@ -380,15 +380,3 @@ as sold.
 | Max 10 tickets per booking | Limits hoarding by a single request. |
 | VARCHAR-backed enums | Adding a status later doesn't need an `ALTER TYPE` migration. |
 | Service layer owns transactions; routers stay thin | Business rules live in one place and are reused by API and Celery tasks. |
-
-### What I'd improve with more time
-
-- Real payment gateway with webhooks, signature verification and idempotency keys.
-- Per-ticket QR codes and check-in endpoint; email confirmations/receipts.
-- Per-user limits (one promo use per customer, max pending bookings per user) and rate limiting.
-- Snapshot the platform fee % on each payment so changing the fee never alters past reports.
-- Organizer approval workflow and payouts; admin user management endpoints.
-- Report queries with `GROUP BY` instead of one query set per event, plus caching.
-- Rule about changing an event date after tickets are sold (notify customers, free refund).
-- Structured logging, metrics, tracing, audit log of state changes.
-- Dockerfile for API/worker and CI pipeline running the test suite.
